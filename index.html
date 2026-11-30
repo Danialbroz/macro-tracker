@@ -1010,6 +1010,109 @@
       border-color: rgba(125, 211, 252, 0.55);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 26px rgba(56, 189, 248, 0.45);
   }
+ 
+  /* ===================== MAIN SCREEN, unslop pass =====================
+     Direction: calm, precise, quietly playful. World: the sea.
+     Quiet ink-neutral chrome; colour lives in the gauges and the weekly chart.
+     Signature: the waterline. Goal line = shoreline, goal days fill like rising water.
+     Everything is scoped to #mainApp so the intro, onboarding and popups are untouched. */
+  :root { --ink-0: #07080d; --ink-1: #0b0d14; --ink-2: #11141c; --ink-3: #1a1e28; --hair: rgba(238,240,245,.08); --t1: #eef0f5; --t2: #a3a9b8; --t3: #7a8296; --accent: #4cc3e8; --pos: #4cc38a; --neg: #e5484d; --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; }
+  html:has(#mainApp[style*="block"]) { background: var(--ink-1); }
+  html:has(#mainApp[style*="block"]) .underwater-bg { background: var(--ink-1); }
+  html:has(#mainApp[style*="block"]) .underwater-bg .bubble, html:has(#mainApp[style*="block"]) .underwater-bg .tiny-popping { display: none; }
+  #mainApp { font-variant-numeric: tabular-nums; color: var(--t1); }
+  #mainApp .ui-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* header */
+  #mainApp .header { margin: 4px 0 20px; }
+  #mainApp .macro-title-float { animation: none; }
+  #mainApp .macro-title-card { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; border-radius: 0; }
+  #mainApp .macro-title-card h2 { font-size: 1.75rem; font-weight: 500; letter-spacing: -.01em; color: var(--t1); line-height: 1.15; }
+  #mainApp .gear-btn { color: var(--t2); transition: color .15s var(--ease), transform .4s var(--ease); }
+  #mainApp .gear-btn:hover { color: var(--t1); }
+  #mainApp .dropdown button { background: var(--ink-3); border: 1px solid var(--hair); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.4); color: var(--t1); font-size: .875rem; font-weight: 500; padding: 10px 16px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #mainApp .dropdown button:hover { border-color: rgba(238,240,245,.2); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  /* cards: plain raised surface + hairline */
+  #mainApp .card { background: var(--ink-2); backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid var(--hair); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: none; }
+  #mainApp .card.stats { gap: 12px; }
+  /* gauges: the colour stays here, the glow goes */
+  #mainApp .stat-box { background: var(--ink-3); border: 1px solid var(--hair); border-radius: 12px; box-shadow: none; padding: 16px 12px 14px; transition: border-color .25s var(--ease); }
+  #mainApp .stat-box.has-intake { border-color: rgba(76,195,138,.4); box-shadow: none; }
+  #mainApp .stat-box.target-reached, #mainApp #proBox.target-reached, #mainApp #calBox.target-reached { border-color: rgba(76,195,138,.55); box-shadow: none; background: var(--ink-3); }
+  #mainApp .stat-box.over-limit, #mainApp #calBox.over-limit { border-color: rgba(229,72,77,.6); box-shadow: none; background: var(--ink-3); }
+  #mainApp #calBox.over-limit .gauge-svg, #mainApp #calBox.target-reached .gauge-svg, #mainApp #proBox.target-reached .gauge-svg, #mainApp .gauge-svg { filter: none; animation: none; }
+  #mainApp #calBox.over-limit .gauge-scale text, #mainApp #calBox.target-reached .gauge-scale text, #mainApp #proBox.target-reached .gauge-scale text { filter: none; fill: var(--t1); }
+  #mainApp #calBox.over-limit #calArc { stroke: var(--neg); }
+  #mainApp #calBox.target-reached #calArc, #mainApp #proBox.target-reached #proArc { stroke: var(--pos); }
+  #mainApp .gauge-scale text { fill: var(--t3); }
+  #mainApp .meter-label { font-size: .8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--t2); }
+  #mainApp .meter-text { font-size: 1rem; font-weight: 500; color: var(--t1); margin-top: 8px; }
+  /* actions */
+  #mainApp .liquid-btn { border-radius: 10px; min-height: 48px; padding: 12px 16px; font-size: .9375rem; font-weight: 500; letter-spacing: 0; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; transition: transform .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+  #mainApp .scan-btn { background: var(--accent); color: #04141c; border: 1px solid var(--accent); margin-bottom: 8px; }
+  #mainApp .scan-btn:hover { background: #63cff0; }
+  #mainApp .reuse-btn { background: var(--ink-3); color: var(--t1); border: 1px solid var(--hair); border-style: solid; font-size: .9375rem; margin-bottom: 0; min-height: 44px; }
+  #mainApp .reuse-btn:hover { border-color: rgba(238,240,245,.2); }
+  #mainApp .scan-btn:active, #mainApp .reuse-btn:active { transform: scale(.98); box-shadow: none; }
+  #mainApp .scan-btn::after, #mainApp .reuse-btn::after { display: none; }
+  /* calendar */
+  #mainApp .cal-head strong, #mainApp .week-card > strong { font-size: 1rem; font-weight: 500; color: var(--t1); }
+  #mainApp .cal-nav button { width: 32px; height: 32px; border-radius: 8px; background: var(--ink-3); border: 1px solid var(--hair); color: var(--t2); }
+  #mainApp .cal-nav button:hover:not(:disabled) { color: var(--t1); }
+  #mainApp .cal-streak { border-radius: 10px; padding: 4px 12px; font-size: 1.125rem; font-weight: 500; background: var(--ink-3); border: 1px solid var(--hair); color: var(--t3); box-shadow: none; }
+  #mainApp .cal-streak.on { background: var(--ink-3); border-color: rgba(255,170,60,.4); color: #ffb347; box-shadow: none; }
+  #mainApp .cal-sub { font-size: .8125rem; color: var(--t2); margin: 8px 0 12px; }
+  #mainApp .cal-grid { gap: 4px; }
+  #mainApp .cal-dow { font-size: .75rem; font-weight: 400; color: var(--t3); opacity: 1; }
+  #mainApp .cal-day { border-radius: 8px; background: var(--ink-3); border: 1px solid var(--hair); box-shadow: none; color: var(--t2); font-size: .8125rem; font-weight: 500; overflow: hidden; transition: border-color .15s var(--ease); }
+  #mainApp .cal-day[data-k]:hover { border-color: rgba(238,240,245,.24); }
+  #mainApp .cal-day.future, #mainApp .cal-day.none { opacity: .5; }
+  #mainApp .cal-day.today { border-color: var(--accent); box-shadow: none; color: var(--t1); }
+  /* signature: goal days fill like rising water (both goals = full, one goal = half) */
+  #mainApp .cal-day.win { color: var(--t1); border: 1px solid rgba(76,195,138,.55); box-shadow: none; background: linear-gradient(to top, rgba(76,195,138,.4) 100%, transparent 100%), var(--ink-3); }
+  #mainApp .cal-day.half { color: var(--t1); border: 1px solid rgba(76,195,138,.4); box-shadow: none; opacity: 1; background: linear-gradient(to top, rgba(76,195,138,.4) 50%, transparent 50%), var(--ink-3); }
+  #mainApp .cal-day.miss { color: var(--t1); background: var(--ink-3); border: 1px solid rgba(229,72,77,.55); box-shadow: none; }
+  #mainApp .cal-ck i { color: var(--t1); text-shadow: none; transform: none; font-size: .7rem; font-weight: 600; }
+  #mainApp .cal-legend { font-size: .75rem; color: var(--t3); gap: 4px 16px; }
+  /* weekly summary: plain figures, solid bars, the goal line is the shoreline */
+  #mainApp .wk-stats { gap: 8px; }
+  #mainApp .wk-stat { background: var(--ink-3); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 8px; }
+  #mainApp .wk-stat b { font-size: 1.25rem; font-weight: 500; color: var(--t1); }
+  #mainApp .wk-stat span { font-size: .75rem; color: var(--t3); }
+  #mainApp .wk-goal { border-top: 1px solid rgba(76,195,138,.55); }
+  #mainApp .wk-goal::after { color: var(--t3); font-size: .75rem; top: -16px; }
+  #mainApp .wk-bar { border-radius: 6px 6px 2px 2px; background: var(--accent); box-shadow: none; }
+  #mainApp .wk-bar.ok { background: var(--pos); box-shadow: none; }
+  #mainApp .wk-bar.over { background: var(--neg); box-shadow: none; }
+  #mainApp .wk-col small { font-size: .75rem; font-weight: 400; color: var(--t3); }
+  #mainApp .wk-col.today small { color: var(--t1); font-weight: 500; }
+  #mainApp .cal-legend span::before { width: 10px; height: 10px; border-radius: 3px; box-shadow: none; background: var(--ink-3); border: 1px solid var(--hair); }
+  #mainApp .cal-legend .g::before { background: rgba(76,195,138,.4); border-color: rgba(76,195,138,.55); }
+  #mainApp .cal-legend .h::before { background: linear-gradient(to top, rgba(76,195,138,.4) 50%, var(--ink-3) 50%); border-color: rgba(76,195,138,.4); }
+  #mainApp .cal-legend .r::before { border-color: rgba(229,72,77,.55); }
+  #mainApp .cal-legend .t::before { border-color: var(--accent); }
+  #mainApp .cal-legend span:not([class])::before { display: none; }
+  /* log */
+  #mainApp .log-head strong { font-size: 1rem; font-weight: 500; color: var(--t1); }
+  #mainApp .log-range-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--ink-3); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 10px; color: var(--t2); font-size: .8125rem; font-weight: 500; }
+  #mainApp .log-range-btn:hover { color: var(--t1); }
+  #mainApp .range-menu { background: var(--ink-3); border: 1px solid var(--hair); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #mainApp .range-menu button { color: var(--t1); font-weight: 400; font-size: .875rem; }
+  #mainApp .range-menu button:hover { background: rgba(238,240,245,.06); }
+  #mainApp .food-card { background: var(--ink-3); border: 1px solid var(--hair); border-radius: 12px; box-shadow: none; padding: 10px 12px; margin-bottom: 8px; }
+  #mainApp .food-thumb { border-radius: 8px; background: var(--ink-2); }
+  #mainApp .food-thumb.placeholder { color: var(--t3); font-size: 1rem; }
+  #mainApp .food-name { font-weight: 500; font-size: .9375rem; color: var(--t1); }
+  #mainApp .food-macros { gap: 4px 12px; }
+  #mainApp .macro-chip { background: none; padding: 0; border-radius: 0; font-size: .75rem; font-weight: 400; color: var(--t2); display: inline-flex; align-items: center; gap: 5px; }
+  #mainApp .macro-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+  #mainApp .macro-chip > * { color: var(--t2); }
+  #mainApp .chip-cal::before { color: var(--accent); } #mainApp .chip-pro::before { color: var(--pos); } #mainApp .chip-carb::before { color: #d6b85a; } #mainApp .chip-fat::before { color: #c98aa8; }
+  #mainApp .chip-cal, #mainApp .chip-pro, #mainApp .chip-carb, #mainApp .chip-fat { color: var(--t2); }
+  #mainApp .empty-state { color: var(--t3); font-size: .875rem; }
+  #mainApp .swipe-actions button { border-radius: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  #mainApp .sw-edit { color: var(--accent); border-color: rgba(76,195,138,0); border-color: var(--hair); background: var(--ink-3); box-shadow: none; }
+  #mainApp .sw-del { color: var(--neg); border-color: var(--hair); background: var(--ink-3); box-shadow: none; }
  </style>
 </head>
 <body>
@@ -1950,8 +2053,8 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
   </div>
  </div>
 </div>
-  <div id="mainApp" style="display:none;"><div class="header"><div class="macro-title-float"><div class="macro-title-card"><h2>Today's Macros</h2></div></div><div class="header-controls"><button class="gear-btn" id="gearBtn" onclick="toggleMenu()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button><div class="dropdown" id="dropdownMenu"><button onclick="openPuterAccount(); toggleMenu();">Puter Account</button><button onclick="openOnboarding(); toggleMenu();">Edit your data</button></div></div></div><div class="card stats"><div class="stat-box" id="calBox"><div class="meter-label">Calories</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="calArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradCal)" stroke-width="14" stroke-linecap="round"/><g id="calScale" class="gauge-scale"></g><g id="calNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="calText">0 / 0</div></div><div class="stat-box" id="proBox"><div class="meter-label">Protein</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="proArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradPro)" stroke-width="14" stroke-linecap="round"/><g id="proScale" class="gauge-scale"></g><g id="proNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="proText">0 / 0g</div></div></div><div class="card"><input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="analyzePhoto(event)"><input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="analyzePhoto(event)"><button class="liquid-btn scan-btn" onclick="openScanChoice()">📸 Scan Meal with AI</button><button class="liquid-btn reuse-btn" onclick="openReuse()">🕘 Log a Previous Meal</button><div class="success-anim-wrap" id="scanSuccessAnimation"><svg class="success-checkmark-svg" viewBox="0 0 52 52"><circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" stroke="#4ade80" stroke-width="3"/><path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/></svg><span class="success-anim-text">Analyze Successfully</span></div><div id="scannedPreviewWrap"><img
-id="scannedPreviewImg"></div><div id="status"></div><div style="display:none;"><input type="text" id="foodName"><input type="number" id="foodCal"><input type="number" id="foodPro"><input type="number" id="foodCarb"><input type="number" id="foodFat"></div></div><div class="cal-row" id="calRow"><div class="card cal-card" id="calCard"></div><div class="card week-card" id="weekCard"></div></div><div class="cal-dots" id="calDots"><i class="on"></i><i></i></div><div class="card"><div class="log-head"><strong id="logTitle">Today's Log</strong><div class="log-range"><button class="log-range-btn" onclick="toggleRangeMenu(event)" aria-label="View full log">📋 ▾</button><div class="range-menu" id="rangeMenu"><button onclick="setLogRange('today')">Today</button><button onclick="setLogRange('week')">This week</button><button onclick="setLogRange('month')">This month</button><button onclick="setLogRange('6m')">Last 6 months</button><button onclick="setLogRange('year')">Last year</button></div></div></div><div id="logList" style="margin-top: 8px;"></div></div></div>
+  <div id="mainApp" style="display:none;"><div class="header"><div class="macro-title-float"><div class="macro-title-card"><h2>Today</h2></div></div><div class="header-controls"><button class="gear-btn" id="gearBtn" onclick="toggleMenu()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button><div class="dropdown" id="dropdownMenu"><button onclick="openPuterAccount(); toggleMenu();">Puter Account</button><button onclick="openOnboarding(); toggleMenu();">Edit your data</button></div></div></div><div class="card stats"><div class="stat-box" id="calBox"><div class="meter-label">Calories</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="calArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradCal)" stroke-width="14" stroke-linecap="round"/><g id="calScale" class="gauge-scale"></g><g id="calNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="calText">0 / 0</div></div><div class="stat-box" id="proBox"><div class="meter-label">Protein</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="proArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradPro)" stroke-width="14" stroke-linecap="round"/><g id="proScale" class="gauge-scale"></g><g id="proNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="proText">0 / 0g</div></div></div><div class="card"><input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="analyzePhoto(event)"><input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="analyzePhoto(event)"><button class="liquid-btn scan-btn" onclick="openScanChoice()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a meal</button><button class="liquid-btn reuse-btn" onclick="openReuse()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Log a previous meal</button><div class="success-anim-wrap" id="scanSuccessAnimation"><svg class="success-checkmark-svg" viewBox="0 0 52 52"><circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" stroke="#4ade80" stroke-width="3"/><path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/></svg><span class="success-anim-text">Analyze Successfully</span></div><div id="scannedPreviewWrap"><img
+id="scannedPreviewImg"></div><div id="status"></div><div style="display:none;"><input type="text" id="foodName"><input type="number" id="foodCal"><input type="number" id="foodPro"><input type="number" id="foodCarb"><input type="number" id="foodFat"></div></div><div class="cal-row" id="calRow"><div class="card cal-card" id="calCard"></div><div class="card week-card" id="weekCard"></div></div><div class="cal-dots" id="calDots"><i class="on"></i><i></i></div><div class="card"><div class="log-head"><strong id="logTitle">Today's log</strong><div class="log-range"><button class="log-range-btn" onclick="toggleRangeMenu(event)" aria-label="View full log"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="range-menu" id="rangeMenu"><button onclick="setLogRange('today')">Today</button><button onclick="setLogRange('week')">This week</button><button onclick="setLogRange('month')">This month</button><button onclick="setLogRange('6m')">Last 6 months</button><button onclick="setLogRange('year')">Last year</button></div></div></div><div id="logList" style="margin-top: 8px;"></div></div></div>
 <div id="imgViewer" class="img-viewer" onclick="this.classList.remove('show')"><img id="imgViewerImg" alt="Meal photo"></div>
 <div id="notFoodModal" class="cancel-modal-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="glass-modal-card not-food-card"><div class="clown-face">🤡</div><h3>Haha you are funny, I like you</h3><div class="cancel-modal-btns"><button class="cancel-no-btn" onclick="document.getElementById('notFoodModal').classList.remove('show')">OK</button></div></div></div>
 <div id="aiChatModal" class="ai-chat-overlay" onclick="if(event.target===this)closeAiChat()">
@@ -2606,7 +2709,7 @@ function renderReuse(keepPage) {
   window._reuseItems = items;
   const pages = Math.max(1, Math.ceil(items.length / REUSE_PER_PAGE)); if (!keepPage) reusePage = 0; reusePage = Math.min(reusePage, pages - 1);
   const body = document.getElementById('reuseBody');
-  body.innerHTML = items.slice(reusePage * REUSE_PER_PAGE, (reusePage + 1) * REUSE_PER_PAGE).map((x, j) => { const i = reusePage * REUSE_PER_PAGE + j; return `<div class="food-card" style="cursor:pointer" onclick="previewReuse(${i})">${x.img ? `<img src="${x.img}" class="food-thumb">` : '<div class="food-thumb placeholder">🥣</div>'}<div class="food-info"><div class="food-name">${escHtml(x.name)}</div><div class="food-macros"><span class="macro-chip chip-cal">🔥 ${x.cal || 0}</span><span class="macro-chip chip-pro">💪 ${x.pro || 0}g</span><span class="macro-chip chip-carb">🌾 ${x.carb || 0}g</span><span class="macro-chip chip-fat">🧈 ${x.fat || 0}g</span></div></div></div>`; }).join('') || '<div class="dl-empty">🥣 No saved meals yet</div>';
+  body.innerHTML = items.slice(reusePage * REUSE_PER_PAGE, (reusePage + 1) * REUSE_PER_PAGE).map((x, j) => { const i = reusePage * REUSE_PER_PAGE + j; return `<div class="food-card" style="cursor:pointer" onclick="previewReuse(${i})">${x.img ? `<img src="${x.img}" class="food-thumb">` : '<div class="food-thumb placeholder"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg></div>'}<div class="food-info"><div class="food-name">${escHtml(x.name)}</div><div class="food-macros"><span class="macro-chip chip-cal">${x.cal || 0} kcal</span><span class="macro-chip chip-pro">${x.pro || 0}g protein</span><span class="macro-chip chip-carb">${x.carb || 0}g carbs</span><span class="macro-chip chip-fat">${x.fat || 0}g fat</span></div></div></div>`; }).join('') || '<div class="dl-empty">🥣 No saved meals yet</div>';
   body.classList.remove('flip'); void body.offsetWidth; body.classList.add('flip');
   document.getElementById('reuseDots').innerHTML = Array.from({ length: pages }, (_, i) => `<i class="${i === reusePage ? 'on' : ''}"></i>`).join('');
   document.getElementById('reusePageNum').textContent = (reusePage + 1) + ' / ' + pages;
@@ -2640,7 +2743,7 @@ function previewReuse(i) {
   });
 }
 function closeDayLog() { document.getElementById('dayLogModal').classList.remove('show'); }
-const RANGE_DAYS = { week: 7, '6m': 182, year: 365 }, RANGE_TITLE = { today: "Today's Log", week: 'This Week', month: 'This Month', '6m': 'Last 6 Months', year: 'Last Year' };
+const RANGE_DAYS = { week: 7, '6m': 182, year: 365 }, RANGE_TITLE = { today: "Today's log", week: 'This week', month: 'This month', '6m': 'Last 6 months', year: 'Last year' };
 let logRange = 'today';
 function setLogRange(kind) {
   logRange = kind; document.getElementById('rangeMenu').classList.remove('show');
@@ -2660,7 +2763,7 @@ function mealsHtml(kind) {
       // Bar fill: calories/protein vs daily goal; carbs/fat as share of the meal's calories.
       const c = x.cal || 0, pct = (v, of) => of > 0 ? Math.min(100, Math.round(v / of * 100)) : 0;
       const bar = (k, label, w) => `<div class="dl-bar"><em>${label}</em><div class="scan-macro-bar"><div class="scan-macro-fill scan-macro-fill-${k}" style="width:${w}%"></div></div></div>`;
-      if (!popup) return `<div class="food-card" style="cursor:pointer" onclick="openFoodDetail(${x.id}, '${k}')">${x.img ? `<img src="${x.img}" class="food-thumb">` : '<div class="food-thumb placeholder">🥣</div>'}<div class="food-info"><div class="food-name">${escHtml(x.name)}</div><div class="food-macros"><span class="macro-chip chip-cal">🔥 ${c}</span><span class="macro-chip chip-pro">💪 ${x.pro || 0}g</span><span class="macro-chip chip-carb">🌾 ${x.carb || 0}g</span><span class="macro-chip chip-fat">🧈 ${x.fat || 0}g</span></div></div></div>`;
+      if (!popup) return `<div class="food-card" style="cursor:pointer" onclick="openFoodDetail(${x.id}, '${k}')">${x.img ? `<img src="${x.img}" class="food-thumb">` : '<div class="food-thumb placeholder"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg></div>'}<div class="food-info"><div class="food-name">${escHtml(x.name)}</div><div class="food-macros"><span class="macro-chip chip-cal">${c} kcal</span><span class="macro-chip chip-pro">${x.pro || 0}g protein</span><span class="macro-chip chip-carb">${x.carb || 0}g carbs</span><span class="macro-chip chip-fat">${x.fat || 0}g fat</span></div></div></div>`;
       return `<div class="dl-meal" onclick="openFoodDetail(${x.id}, '${k}')">${x.img ? `<img src="${x.img}" alt="">` : '<div class="ph">🥣</div>'}<div class="dl-info"><span>${escHtml(x.name)}</span>${bar('cal', `🔥 ${c}`, pct(c, GOAL_CAL))}${bar('pro', `💪 ${x.pro || 0}g`, pct(x.pro || 0, GOAL_PRO))}${bar('carb', `🌾 ${x.carb || 0}g`, pct((x.carb || 0) * 4, c))}${bar('fat', `🧈 ${x.fat || 0}g`, pct((x.fat || 0) * 9, c))}</div></div>`;
     }).join('');
     return `<div class="dl-day"><b><span>${single ? 'Total' : fmt(k)}</span><span>${cal} kcal · ${pro}g protein</span></b>${meals}</div>`;
@@ -2801,7 +2904,7 @@ function renderCalendar() {
     const ck = (s.calOK ? '<i class="c" title="Calories on target">✓</i>' : '') + (s.proOK ? '<i class="p" title="Protein reached">✓</i>' : '');
     cells += `<div class="cal-day ${cls}"${key > today ? '' : ` data-k="${key}" onclick="openDayLog('${key}')"`}><b>${d}</b><span class="cal-ck">${ck}</span></div>`;
   }
-  el.innerHTML = `<div class="cal-head"><div class="cal-nav"><button type="button" aria-label="Previous month" onclick="calMove(-1)">‹</button><strong>🗓️ ${now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong><button type="button" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="cal-streak ${streak ? 'on' : ''} ${fireStage(streak)}" role="button" tabindex="0" style="cursor:pointer" onclick="openStreak()" onkeydown="if(event.key==='Enter')openStreak()">${fireCanvas(fireStage(streak), 2)}${streak}</div></div><div class="cal-sub">${sub}</div><div class="cal-grid">${cells}</div><div class="cal-legend"><span class="g">Both goals</span><span class="h">One goal</span><span class="r">Missed</span><span class="t">Today</span><span>✓ calories · ✓ protein</span></div>`;
+  el.innerHTML = `<div class="cal-head"><div class="cal-nav"><button type="button" aria-label="Previous month" onclick="calMove(-1)">‹</button><strong>${now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong><button type="button" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="cal-streak ${streak ? 'on' : ''} ${fireStage(streak)}" role="button" tabindex="0" style="cursor:pointer" onclick="openStreak()" onkeydown="if(event.key==='Enter')openStreak()">${fireCanvas(fireStage(streak), 2)}${streak}</div></div><div class="cal-sub">${sub}</div><div class="cal-grid">${cells}</div><div class="cal-legend"><span class="g">Both goals</span><span class="h">One goal</span><span class="r">Missed</span><span class="t">Today</span><span>✓ calories · ✓ protein</span></div>`;
   mountFires(el);
   renderWeek(data);
 }
@@ -2821,7 +2924,7 @@ function renderWeek(data) {
     cols += `<div class="wk-col ${i === 0 ? 'today' : ''}" title="${Math.round(cal)} kcal · ${Math.round(pro)}g protein"><div class="wk-bar ${cls}" style="height:${h}%"></div><small>${d.toLocaleDateString('en-US', { weekday: 'narrow' })}</small></div>`;
   }
   const avg = v => logged ? Math.round(v / logged) : 0;
-  el.innerHTML = `<strong>📊 Last 7 Days</strong><div class="wk-stats"><div class="wk-stat"><b>${avg(sumCal)}</b><span>avg kcal</span></div><div class="wk-stat"><b>${avg(sumPro)}g</b><span>avg protein</span></div><div class="wk-stat"><b>${hit}/7</b><span>goal days</span></div></div><div class="wk-chart"><div class="wk-goal" style="bottom:calc(20px + (100% - 20px) / ${SCALE})"></div>${cols}</div>`;
+  el.innerHTML = `<strong>Last 7 days</strong><div class="wk-stats"><div class="wk-stat"><b>${avg(sumCal)}</b><span>avg kcal</span></div><div class="wk-stat"><b>${avg(sumPro)}g</b><span>avg protein</span></div><div class="wk-stat"><b>${hit}/7</b><span>goal days</span></div></div><div class="wk-chart"><div class="wk-goal" style="bottom:calc(20px + (100% - 20px) / ${SCALE})"></div>${cols}</div>`;
 }
 // phone carousel: light up the dot for the visible card
 // + 3D flip-through: each card swings/shrinks/fades by how far it is from center
@@ -3119,8 +3222,8 @@ labels.forEach(v => {
     const logs = getLogs(); let totalCal = 0, totalPro = 0; const listEl = document.getElementById('logList'); listEl.innerHTML = ''; if (logs.length === 0) { listEl.innerHTML = `<div class="empty-state">🥣 No meals logged yet today</div>`; }
       logs.forEach(item => {
        totalCal += item.cal; totalPro += item.pro;
-   const imgHtml = item.img ? `<img src="${item.img}" class="food-thumb" style="cursor:pointer" onclick="openFoodDetail(${item.id})">` : `<div class="food-thumb placeholder" style="cursor:pointer" onclick="openFoodDetail(${item.id})">🥣</div>`;
-    listEl.innerHTML += `<div class="food-swipe"><div class="swipe-actions"><button class="sw-edit" aria-label="Edit" onclick="openEditFood(${item.id})"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sw-del" aria-label="Delete" onclick="askDeleteFood(${item.id})"><svg viewBox="0 0 56 64" width="26" height="30"><path d="M8 21 L12 58 Q12.4 62 17 62 H39 Q43.6 62 44 58 L48 21 Z" fill="rgba(255,45,85,.18)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="39" r="2.6" fill="#fff"/><circle cx="34" cy="39" r="2.6" fill="#fff"/><path d="M24.5 46 Q28 50 31.5 46" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="12" width="48" height="8" rx="4" fill="rgba(255,45,85,.3)" stroke="currentColor" stroke-width="3"/><rect x="21" y="4" width="14" height="8" rx="4" fill="rgba(255,45,85,.3)" stroke="currentColor" stroke-width="3"/></svg></button></div><div class="food-card" data-id="${item.id}">${imgHtml}<div class="food-info"><div class="food-name" style="cursor:pointer" onclick="openFoodDetail(${item.id})">${item.name}</div><div class="food-macros"><span class="macro-chip chip-cal">🔥 ${item.cal}</span><span class="macro-chip chip-pro">💪 ${item.pro}g</span><span class="macro-chip chip-carb">🌾 ${item.carb || 0}g</span><span class="macro-chip chip-fat">🧈 ${item.fat || 0}g</span></div></div><div class="food-actions"><button class="hamburger-btn" onclick="toggleFoodMenu(event, ${item.id})" aria-label="Food options"><span></span><span></span><span></span></button><div class="food-menu"><button onclick="openEditFood(${item.id})">✏️ Edit this food</button><button class="danger" onclick="askDeleteFood(${item.id})">🗑️ Delete</button></div></div></div></div>`;
+   const imgHtml = item.img ? `<img src="${item.img}" class="food-thumb" style="cursor:pointer" onclick="openFoodDetail(${item.id})">` : `<div class="food-thumb placeholder" style="cursor:pointer" onclick="openFoodDetail(${item.id})"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg></div>`;
+    listEl.innerHTML += `<div class="food-swipe"><div class="swipe-actions"><button class="sw-edit" aria-label="Edit" onclick="openEditFood(${item.id})"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sw-del" aria-label="Delete" onclick="askDeleteFood(${item.id})"><svg viewBox="0 0 56 64" width="26" height="30"><path d="M8 21 L12 58 Q12.4 62 17 62 H39 Q43.6 62 44 58 L48 21 Z" fill="rgba(255,45,85,.18)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="39" r="2.6" fill="#fff"/><circle cx="34" cy="39" r="2.6" fill="#fff"/><path d="M24.5 46 Q28 50 31.5 46" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="12" width="48" height="8" rx="4" fill="rgba(255,45,85,.3)" stroke="currentColor" stroke-width="3"/><rect x="21" y="4" width="14" height="8" rx="4" fill="rgba(255,45,85,.3)" stroke="currentColor" stroke-width="3"/></svg></button></div><div class="food-card" data-id="${item.id}">${imgHtml}<div class="food-info"><div class="food-name" style="cursor:pointer" onclick="openFoodDetail(${item.id})">${item.name}</div><div class="food-macros"><span class="macro-chip chip-cal">${item.cal} kcal</span><span class="macro-chip chip-pro">${item.pro}g protein</span><span class="macro-chip chip-carb">${item.carb || 0}g carbs</span><span class="macro-chip chip-fat">${item.fat || 0}g fat</span></div></div><div class="food-actions"><button class="hamburger-btn" onclick="toggleFoodMenu(event, ${item.id})" aria-label="Food options"><span></span><span></span><span></span></button><div class="food-menu"><button onclick="openEditFood(${item.id})">✏️ Edit this food</button><button class="danger" onclick="askDeleteFood(${item.id})">🗑️ Delete</button></div></div></div></div>`;
       });
       if (logRange !== 'today') listEl.innerHTML = mealsHtml(logRange);
       renderGauge('cal', totalCal, GOAL_CAL); renderGauge('pro', totalPro, GOAL_PRO); renderCalendar();
