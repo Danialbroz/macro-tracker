@@ -544,6 +544,7 @@
   .glass-modal-card.acct-card { border: 1px solid rgba(186,230,253,0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite, dayLogGlow 3.5s ease-in-out infinite; }
   .glass-modal-card.not-food-card { animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite; box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); }
   .glass-modal-card.scan-choice-card { animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite; box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); }
+  usage-limit-dialog { display: none !important; } /* Puter's "Low Balance" popup: we show our own quiet message instead */
   .clown-face { font-size: 4rem; line-height: 1; margin-bottom: 8px; display: inline-block; animation: clownBounce 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.15s both; }
   @keyframes clownBounce { 0% { transform: translateY(-120px) scale(.3); opacity: 0; } 55% { transform: translateY(8px) scale(1.15, .9); opacity: 1; } 75% { transform: translateY(-14px) scale(.95, 1.05); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
   .scan-drop-hot { outline: 2px dashed #7dd3fc; outline-offset: -6px; background: rgba(56,189,248,0.12); }
@@ -2358,6 +2359,9 @@ function aiBot(text, delay, then) {
   const t = aiAdd('ai-msg bot ai-typing'); t.innerHTML = '<i></i><i></i><i></i>';
   setTimeout(() => { t.className = 'ai-msg bot'; t.textContent = text; document.getElementById('aiChatMsgs').scrollTop = 1e9; if (then) then(); }, delay);
 }
+// Puter's SDK pops a "Low Balance" dialog by itself; drop it the moment it appears (hidden by CSS too).
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeName === 'USAGE-LIMIT-DIALOG') n.remove(); }))).observe(document.documentElement, { childList: true, subtree: true });
+const isLowFundsError = e => { const c = [e?.code, e?.error?.code, e?.status, e?.error?.status]; return c.includes('insufficient_funds') || c.includes(402) || e?.metadata?.usage_limited === true; };
 let aiFromScan = true;
 function openAiChat(fresh) {
   aiFromScan = fresh !== true;
@@ -2378,11 +2382,12 @@ async function aiChatSend(e) {
   aiAdd('ai-msg user').textContent = text;
   const t = aiAdd('ai-msg bot ai-typing'); t.innerHTML = '<i></i><i></i><i></i>';
   let food = null, say = null;
-  try { ({ reply: say, food } = await lookupFood(text)); } catch (err) { console.error(err); }
+  let lowFunds = false;
+  try { ({ reply: say, food } = await lookupFood(text)); } catch (err) { console.error(err); lowFunds = isLowFundsError(err); }
   inp.disabled = false; inp.focus();
   t.className = 'ai-msg bot';
   aiHist.push({ user: text.slice(0, 200), bot: say || '' });
-  if (!food) { t.textContent = say || "Couldn't reach the AI, try again"; return false; }
+  if (!food) { t.textContent = say || (lowFunds ? 'The AI is out of credits for now. Try again a bit later.' : "Couldn't reach the AI, try again"); return false; }
   t.textContent = say; aiBase = food; // next edit builds on this version
   const card = aiAdd('ai-card');
   card.innerHTML = '<img class="scan-result-img" style="align-self:center;width:84px;height:84px;animation:none" alt=""><div class="scan-result-name"></div><div class="scan-macro-list">' +
@@ -2474,7 +2479,7 @@ async function analyzePhoto(event) {
    } catch (err) {
     console.error(err);
     hideScanOverlay();
-    statusEl.textContent = '❌ Error analyzing image. Try again.';
+    statusEl.textContent = isLowFundsError(err) ? '⚠️ AI is out of credits for now. Try again later.' : '❌ Error analyzing image. Try again.';
     statusEl.style.display = 'block';
      }
  }
