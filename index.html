@@ -543,6 +543,7 @@
   .cancel-btn.show { display: flex; }
   .glass-modal-card.acct-card { border: 1px solid rgba(186,230,253,0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite, dayLogGlow 3.5s ease-in-out infinite; }
   .glass-modal-card.not-food-card { animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite; box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); }
+  .glass-modal-card.scan-choice-card { animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), scanWindowFloat 7s ease-in-out 0.42s infinite; box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 28px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.2); }
   .clown-face { font-size: 4rem; line-height: 1; margin-bottom: 8px; display: inline-block; animation: clownBounce 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.15s both; }
   @keyframes clownBounce { 0% { transform: translateY(-120px) scale(.3); opacity: 0; } 55% { transform: translateY(8px) scale(1.15, .9); opacity: 1; } 75% { transform: translateY(-14px) scale(.95, 1.05); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
   .scan-drop-hot { outline: 2px dashed #7dd3fc; outline-offset: -6px; background: rgba(56,189,248,0.12); }
@@ -1743,6 +1744,17 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
  </div>
 </div>
   <div id="cancelConfirmModal" class="cancel-modal-overlay"> <div class="cancel-modal-card"><svg class="stickman-wiggle" viewBox="0 0 100 100" width="110" height="110"><circle cx="50" cy="24" r="13" fill="none" stroke="#f8fafc" stroke-width="3.5"/><path d="M38 19 q4 -4 8 -1" stroke="#f8fafc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M55 17 q4 -2 7 1" stroke="#f8fafc" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="44" cy="24" r="1.6" fill="#f8fafc"/><circle cx="57" cy="24" r="1.6" fill="#f8fafc"/><path d="M43 31 q3 3 6 0 q3 -3 6 0" stroke="#f8fafc" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="50" y1="37" x2="50" y2="67" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/><path d="M50 46 Q 70 42 60 20" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 46 Q 32 50 26 66" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 67 L 36 92" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 67 L 64 92" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="72" y="15" font-size="14" fill="#f8fafc" font-weight="bold">?</text></svg><h3>Are you sure you want to cancel?</h3><div class="cancel-modal-btns"><button class="cancel-yes-btn" onclick="doCancelOnboarding()">Yes, I am!</button><button class="cancel-no-btn" onclick="closeCancelModal()">No, I'm not</button></div></div></div>
+<div id="scanChoiceModal" class="cancel-modal-overlay" onclick="if(event.target===this)closeScanChoice()">
+ <div class="glass-modal-card scan-choice-card">
+  <h3>🍽️ Log a meal with AI</h3>
+  <p class="api-key-sub">Snap a photo, or just tell the AI what you ate.</p>
+  <div class="cancel-modal-btns" style="margin-top:16px;">
+   <button class="save-key-btn" onclick="choosePhotoOption()">📸 Choose Photo</button>
+   <button class="save-key-btn" onclick="chooseChatOption()">🤖 Open AI Chat</button>
+   <button class="cancel-key-btn" onclick="closeScanChoice()">Cancel</button>
+  </div>
+ </div>
+</div>
 <div id="photoSourceModal" class="cancel-modal-overlay">
  <div class="glass-modal-card">
   <h3>📸 Add a meal photo</h3>
@@ -1894,7 +1906,7 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
   </div>
  </div>
 </div>
-  <div id="mainApp" style="display:none;"><div class="header"><div class="macro-title-float"><div class="macro-title-card"><h2>Today's Macros</h2></div></div><div class="header-controls"><button class="gear-btn" id="gearBtn" onclick="toggleMenu()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button><div class="dropdown" id="dropdownMenu"><button onclick="openPuterAccount(); toggleMenu();">Puter Account</button><button onclick="openOnboarding(); toggleMenu();">Edit your data</button></div></div></div><div class="card stats"><div class="stat-box" id="calBox"><div class="meter-label">Calories</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="calArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradCal)" stroke-width="14" stroke-linecap="round"/><g id="calScale" class="gauge-scale"></g><g id="calNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="calText">0 / 0</div></div><div class="stat-box" id="proBox"><div class="meter-label">Protein</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="proArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradPro)" stroke-width="14" stroke-linecap="round"/><g id="proScale" class="gauge-scale"></g><g id="proNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="proText">0 / 0g</div></div></div><div class="card"><input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="analyzePhoto(event)"><input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="analyzePhoto(event)"><button class="liquid-btn scan-btn" onclick="openPhotoSource()">📸 Scan Meal with AI</button><button class="liquid-btn reuse-btn" onclick="openReuse()">🕘 Log a Previous Meal</button><div class="success-anim-wrap" id="scanSuccessAnimation"><svg class="success-checkmark-svg" viewBox="0 0 52 52"><circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" stroke="#4ade80" stroke-width="3"/><path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/></svg><span class="success-anim-text">Analyze Successfully</span></div><div id="scannedPreviewWrap"><img
+  <div id="mainApp" style="display:none;"><div class="header"><div class="macro-title-float"><div class="macro-title-card"><h2>Today's Macros</h2></div></div><div class="header-controls"><button class="gear-btn" id="gearBtn" onclick="toggleMenu()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button><div class="dropdown" id="dropdownMenu"><button onclick="openPuterAccount(); toggleMenu();">Puter Account</button><button onclick="openOnboarding(); toggleMenu();">Edit your data</button></div></div></div><div class="card stats"><div class="stat-box" id="calBox"><div class="meter-label">Calories</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="calArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradCal)" stroke-width="14" stroke-linecap="round"/><g id="calScale" class="gauge-scale"></g><g id="calNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="calText">0 / 0</div></div><div class="stat-box" id="proBox"><div class="meter-label">Protein</div><div class="gauge-wrap"><svg viewBox="0 0 200 120" class="gauge-svg"><path id="proArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="url(#gaugeGradPro)" stroke-width="14" stroke-linecap="round"/><g id="proScale" class="gauge-scale"></g><g id="proNeedle" transform="rotate(-90 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg></div><div class="meter-text" id="proText">0 / 0g</div></div></div><div class="card"><input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="analyzePhoto(event)"><input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="analyzePhoto(event)"><button class="liquid-btn scan-btn" onclick="openScanChoice()">📸 Scan Meal with AI</button><button class="liquid-btn reuse-btn" onclick="openReuse()">🕘 Log a Previous Meal</button><div class="success-anim-wrap" id="scanSuccessAnimation"><svg class="success-checkmark-svg" viewBox="0 0 52 52"><circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" stroke="#4ade80" stroke-width="3"/><path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/></svg><span class="success-anim-text">Analyze Successfully</span></div><div id="scannedPreviewWrap"><img
 id="scannedPreviewImg"></div><div id="status"></div><div style="display:none;"><input type="text" id="foodName"><input type="number" id="foodCal"><input type="number" id="foodPro"><input type="number" id="foodCarb"><input type="number" id="foodFat"></div></div><div class="cal-row" id="calRow"><div class="card cal-card" id="calCard"></div><div class="card week-card" id="weekCard"></div></div><div class="cal-dots" id="calDots"><i class="on"></i><i></i></div><div class="card"><div class="log-head"><strong id="logTitle">Today's Log</strong><div class="log-range"><button class="log-range-btn" onclick="toggleRangeMenu(event)" aria-label="View full log">📋 ▾</button><div class="range-menu" id="rangeMenu"><button onclick="setLogRange('today')">Today</button><button onclick="setLogRange('week')">This week</button><button onclick="setLogRange('month')">This month</button><button onclick="setLogRange('6m')">Last 6 months</button><button onclick="setLogRange('year')">Last year</button></div></div></div><div id="logList" style="margin-top: 8px;"></div></div></div>
 <div id="imgViewer" class="img-viewer" onclick="this.classList.remove('show')"><img id="imgViewerImg" alt="Meal photo"></div>
 <div id="notFoodModal" class="cancel-modal-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="glass-modal-card not-food-card"><div class="clown-face">🤡</div><h3>Haha you are funny, I like you</h3><div class="cancel-modal-btns"><button class="cancel-no-btn" onclick="document.getElementById('notFoodModal').classList.remove('show')">OK</button></div></div></div>
@@ -2156,6 +2168,10 @@ const AGE_MIN = 10, AGE_MAX = 100, AGE_PPY = 14;
      return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
          || (navigator.maxTouchPoints > 1 && 'ontouchstart' in window);
  }
+ function openScanChoice() { document.getElementById('scanChoiceModal').classList.add('show'); }
+ function closeScanChoice() { document.getElementById('scanChoiceModal').classList.remove('show'); }
+ function choosePhotoOption() { closeScanChoice(); openPhotoSource(); }
+ function chooseChatOption() { closeScanChoice(); openAiChat(true); }
  function openPhotoSource() {
      if (isMobileDevice()) {
          document.getElementById('photoSourceModal').classList.add('show');
@@ -2310,9 +2326,9 @@ function showScanResults(data) {
 let aiHist = [], aiBase = null;
 // Friendly food-only chat. User text is untrusted data. Returns {reply, food|null}; reply null = failed.
 async function lookupFood(text) {
-  const prompt = 'You are Food Fixer, a friendly casual chat buddy inside a macro-tracker app. The user scanned a meal' +
-    ' and may chat about it. ' +
-    'BASE ITEM being edited (the food the user just snapped, or its latest edited version): ' + JSON.stringify(aiBase) + '. ' +
+  const prompt = 'You are Food Fixer, a friendly casual chat buddy inside a macro-tracker app. The user' +
+    (aiBase ? ' scanned a meal and may chat about it. ' : ' has NOT scanned a photo: they chat with you to log a meal, so ask what they ate if unclear. ') +
+    (aiBase ? 'BASE ITEM being edited (the food the user just snapped, or its latest edited version): ' + JSON.stringify(aiBase) + '. ' : 'There is no base item yet: when the user says what they ate, return type food with the full combined nutrition of everything they mention. ') +
     'Any edit the user asks for applies to the base item. If they ADD items ("I also have extra rice with extra curry sauce"), return type food with the base item plus the added items: combined name and the nutrition of base + additions summed. ' +
     'If they CORRECT what it is ("that is not maggie, it is mee goreng"), replace the base item with the corrected food and recalculate all nutrition. Any other edit (portion size, removing an item, etc.) is also allowed: apply it and recalculate. Always return the FULL updated totals, not just the delta. ' +
     'Chat naturally like a friend (short, warm, max 2 sentences) but ONLY about food, drinks, meals, cooking, nutrition, or the scan. ' +
@@ -2342,13 +2358,15 @@ function aiBot(text, delay, then) {
   const t = aiAdd('ai-msg bot ai-typing'); t.innerHTML = '<i></i><i></i><i></i>';
   setTimeout(() => { t.className = 'ai-msg bot'; t.textContent = text; document.getElementById('aiChatMsgs').scrollTop = 1e9; if (then) then(); }, delay);
 }
-function openAiChat() {
-  if (!currentScanData) return;
+let aiFromScan = true;
+function openAiChat(fresh) {
+  aiFromScan = fresh !== true;
+  if (aiFromScan && !currentScanData) return;
   document.getElementById('aiChatMsgs').innerHTML = ''; aiHist = [];
-  const { name, cal, pro, carb, fat } = currentScanData; aiBase = { name, cal, pro, carb, fat };
+  if (aiFromScan) { const { name, cal, pro, carb, fat } = currentScanData; aiBase = { name, cal, pro, carb, fat }; } else aiBase = null;
   document.getElementById('aiChatInput').value = '';
   document.getElementById('aiChatModal').classList.add('show');
-  aiBot('Got the wrong food? tell me the correct one! :)', 500);
+  aiBot(aiFromScan ? 'Got the wrong food? tell me the correct one! :)' : "Hi! Tell me what you ate and I'll work out the macros :)", 500);
   setTimeout(() => document.getElementById('aiChatInput').focus(), 100);
 }
 function closeAiChat() { document.getElementById('aiChatModal').classList.remove('show'); }
@@ -2371,7 +2389,7 @@ async function aiChatSend(e) {
     [['cal','🔥 Calories'],['pro','💪 Protein'],['carb','🌾 Carbs'],['fat','🧈 Fat']].map(m =>
       '<div class="scan-macro-item"><div class="scan-macro-top"><span class="scan-macro-value">' + food[m[0]] + '</span><span class="scan-macro-label">' + m[1] + '</span></div><div class="scan-macro-bar"><div class="scan-macro-fill scan-macro-fill-' + m[0] + '" style="width:' + macroPct(m[0], food) + '%"></div></div></div>').join('') +
     '</div><button class="scan-log-btn">✓ Log Meal</button>';
-  const img = card.querySelector('img'), src = document.getElementById('scanResultImg').src;
+  const img = card.querySelector('img'), src = aiFromScan ? document.getElementById('scanResultImg').src : '';
   if (src && /^(data|blob):/.test(src)) img.src = src; else img.remove();
   card.querySelector('.scan-result-name').textContent = food.name;
   card.querySelector('.scan-log-btn').onclick = () => logAiFood(food);
@@ -2384,6 +2402,12 @@ function logAiFood(food) {
   ['cal','pro','carb','fat'].forEach(k => document.getElementById('food' + k[0].toUpperCase() + k.slice(1)).value = food[k]);
   document.getElementById('scanResultName').textContent = food.name;
   closeAiChat();
+  if (!aiFromScan) { // no scan overlay is open: bring it up on the success phase
+    lastScanThumb = null; scanOverlayMode = 'scan';
+    document.getElementById('scanPhaseRunning').classList.remove('active');
+    document.getElementById('scanPhaseResult').classList.remove('active');
+    document.getElementById('scanOverlay').classList.add('show');
+  }
   confirmScanLog();
 }
 function hideScanOverlay() {
