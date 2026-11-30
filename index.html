@@ -565,9 +565,10 @@
   .ai-msg { max-width: 85%; padding: 9px 13px; border-radius: 16px; font-size: 0.9rem; line-height: 1.35; animation: fadeUp 0.3s ease both; word-wrap: break-word; }
   .ai-msg.bot { align-self: flex-start; background: rgba(30,64,110,0.7); color: #e0f2fe; border-bottom-left-radius: 4px; }
   .ai-msg.user { align-self: flex-end; background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-bottom-right-radius: 4px; }
-  .ai-typing { display: flex; gap: 4px; padding: 12px 14px; }
-  .ai-typing i { width: 7px; height: 7px; border-radius: 50%; background: #7dd3fc; animation: seq-bounce 0.9s ease-in-out infinite; }
-  .ai-typing i:nth-child(2) { animation-delay: .15s; } .ai-typing i:nth-child(3) { animation-delay: .3s; }
+  .ai-typing { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; }
+  .ai-orb { width: 36px; height: 36px; flex: 0 0 auto; display: block; }
+  .ai-orb-label { font-size: .8rem; color: #bae6fd; font-weight: 600; letter-spacing: .2px; animation: aiOrbLabel 1.6s ease-in-out infinite; }
+  @keyframes aiOrbLabel { 50% { opacity: .55; } }
   .ai-card { align-self: stretch; padding: 12px; border-radius: 16px; background: rgba(15,23,42,0.85); border: 1px solid rgba(125,211,252,0.35); display: flex; flex-direction: column; gap: 10px; animation: scanWindowPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
   .ai-card, .ai-card * { text-align: left; }
   .ai-card .scan-macro-list, .ai-card .scan-macro-item { justify-content: flex-start; align-items: flex-start; }
@@ -1925,7 +1926,7 @@ id="scannedPreviewImg"></div><div id="status"></div><div style="display:none;"><
   <button class="scan-cancel-btn ai-chat-cancel" onclick="closeAiChat()">Cancel</button>
  </div>
 </div>
-<div id="puterAccountModal"class="cancel-modal-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="glass-modal-card puter-card acct-card"><h3>Puter Account</h3><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Account: <b id="puterAcctName">…</b></p><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Credits used: <b id="puterAcctCredit">…</b></p><div style="height:10px;border-radius:6px;background:rgba(186,230,253,.2);overflow:hidden;margin:0 0 16px;"><div id="puterAcctBar" style="height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#7dd3fc);transition:width .6s;"></div></div><p id="syncStatus" style="color:#bae6fd;font-size:.8rem;margin:0 0 12px;"></p><div class="cancel-modal-btns"><a class="save-key-btn puter-usage-link" href="https://puter.com/#usage" target="_blank" rel="noopener noreferrer">📊 Puter Usage</a><button class="cancel-yes-btn" onclick="document.getElementById('puterAccountModal').classList.remove('show');askSwitchPuter()">Switch Putter Account</button></div></div></div>
+<div id="puterAccountModal"class="cancel-modal-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="glass-modal-card puter-card acct-card"><h3>Puter Account</h3><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Account: <b id="puterAcctName">…</b></p><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Credits used: <b id="puterAcctCredit">…</b></p><div style="height:10px;border-radius:6px;background:rgba(186,230,253,.2);overflow:hidden;margin:0 0 16px;"><div id="puterAcctBar" style="height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#7dd3fc);transition:width .6s;"></div></div><p id="syncStatus" style="color:#bae6fd;font-size:.8rem;margin:0 0 12px;"></p><div class="cancel-modal-btns"><a class="save-key-btn puter-usage-link" href="https://puter.com/#usage" target="_blank" rel="noopener noreferrer">Puter Usage</a><button class="cancel-yes-btn" onclick="document.getElementById('puterAccountModal').classList.remove('show');askSwitchPuter()">Switch Putter Account</button></div></div></div>
 <div id="puterConfirmModal"class="cancel-modal-overlay" onclick="if(event.target===this)closePuterConfirm()"><div class="glass-modal-card"><h3>Switch Puter account?</h3><p style="color:#bae6fd;font-size:.9rem;margin:0 0 16px;">You will be signed out and asked to sign in again.</p><div class="cancel-modal-btns"><button class="cancel-yes-btn" onclick="doSwitchPuter()">Yes</button><button class="cancel-no-btn" onclick="closePuterConfirm()">No</button></div></div></div>
 <div id="reuseModal" class="cancel-modal-overlay" onclick="if(event.target===this)closeReuse()"><div class="glass-modal-card day-log-card"><h3>Log a Previous Meal</h3><div class="reuse-sub">Tap a meal to review it, then log it. No scan needed.</div><input type="text" id="reuseSearch" class="reuse-search" placeholder="Search your meals…" oninput="renderReuse()" autocomplete="off"><div id="reuseBody"></div><div class="reuse-nav"><button id="reusePrev" onclick="reuseGo(-1)" aria-label="Previous meals">‹</button><span id="reusePageNum"></span><button id="reuseNext" onclick="reuseGo(1)" aria-label="Next meals">›</button></div><div class="reuse-dots" id="reuseDots"></div><div class="cancel-modal-btns" style="margin-top:8px;"><button class="cancel-key-btn" onclick="closeReuse()">Cancel</button></div></div></div>
 <div id="streakInfoModal" class="cancel-modal-overlay" style="z-index:10001" onclick="if(event.target===this)closeStreakInfo()"><div class="glass-modal-card day-log-card streak-info-card"><h3>Streak upgrades</h3><div id="streakInfoBody" class="sk-tiers"></div><div class="cancel-modal-btns" style="margin-top:14px;"><button class="cancel-key-btn" onclick="closeStreakInfo()">Close</button></div></div></div>
@@ -2356,8 +2357,36 @@ function aiAdd(cls) {
   const box = document.getElementById('aiChatMsgs'), el = document.createElement('div');
   el.className = cls; box.appendChild(el); box.scrollTop = box.scrollHeight; return el;
 }
+// Thinking orb: a rotating dotted sphere on a 2D canvas (idea from the "thinking orbs" reel). Pauses with the bubble, honours reduced motion.
+function aiThinking(labels) {
+  const el = aiAdd('ai-msg bot ai-typing'), cv = document.createElement('canvas'), lb = document.createElement('span');
+  const S = 36, dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = cv.getContext('2d');
+  cv.className = 'ai-orb'; cv.width = cv.height = S * dpr; lb.className = 'ai-orb-label'; lb.textContent = labels[0];
+  el.append(cv, lb);
+  const N = 64, pts = [], ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * ga; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = performance.now(), li = 0, lt = t0;
+  function frame(now) {
+    if (!el.isConnected || !el.classList.contains('ai-typing')) return; // bubble was replaced by the real reply
+    const t = (now - t0) / 1000, c = S * dpr / 2, R = c * .86, ca = Math.cos(t * 1.1), sa = Math.sin(t * 1.1), tilt = .35, ct = Math.cos(tilt), st = Math.sin(tilt);
+    ctx.clearRect(0, 0, S * dpr, S * dpr);
+    for (let i = 0; i < N; i++) {
+      let [x, y, z] = pts[i];
+      const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * ct - z1 * st, z2 = y * st + z1 * ct; // spin, then tilt
+      const wave = .5 + .5 * Math.sin(t * 3 - y * 3), depth = (z2 + 1) / 2;
+      ctx.globalAlpha = .25 + .75 * depth * (.55 + .45 * wave);
+      ctx.fillStyle = '#7dd3fc'; ctx.beginPath();
+      ctx.arc(c + x1 * R, c + y1 * R, (.6 + 1.1 * depth * (.7 + .5 * wave)) * dpr, 0, 6.2832); ctx.fill();
+    }
+    if (labels.length > 1 && now - lt > 1800) { lt = now; li = (li + 1) % labels.length; lb.textContent = labels[li]; }
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return el;
+}
 function aiBot(text, delay, then) {
-  const t = aiAdd('ai-msg bot ai-typing'); t.innerHTML = '<i></i><i></i><i></i>';
+  const t = aiThinking(['Typing…']);
   setTimeout(() => { t.className = 'ai-msg bot'; t.textContent = text; document.getElementById('aiChatMsgs').scrollTop = 1e9; if (then) then(); }, delay);
 }
 // Puter's SDK pops a "Low Balance" dialog by itself; drop it the moment it appears (hidden by CSS too).
@@ -2381,7 +2410,7 @@ async function aiChatSend(e) {
   if (!text || inp.disabled) return false;
   inp.value = ''; inp.disabled = true;
   aiAdd('ai-msg user').textContent = text;
-  const t = aiAdd('ai-msg bot ai-typing'); t.innerHTML = '<i></i><i></i><i></i>';
+  const t = aiThinking(['Thinking…', 'Searching the web…', 'Crunching macros…']);
   let food = null, say = null;
   let lowFunds = false;
   try { ({ reply: say, food } = await lookupFood(text)); } catch (err) { console.error(err); lowFunds = isLowFundsError(err); }
