@@ -121,7 +121,7 @@
   .liquid-btn { position: relative; overflow: hidden; border-radius: 16px; padding: 14px; font-size: 1rem; font-weight: 700; color: #e0f2fe; cursor: pointer; touch-action: manipulation; width: 100%; background: rgba(13, 25, 48, 0.5); border: 1px solid rgba(148, 197, 253, 0.22); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.06), 0 6px 18px rgba(0,0,0,0.3); transition: transform 0.15s ease, background 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 0; }
  .liquid-btn:active { transform: scale(0.97); background: rgba(13,25,48,0.7); }
  .scan-btn { margin-bottom: 10px; }
- .scan-btn {
+ .scan-btn, .reuse-btn {
      position: relative;
      overflow: hidden;
      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -129,7 +129,7 @@
            border-color 0.3s ease,
            background 0.25s ease;
 }
-.scan-btn::after, .scan-log-btn::after {
+.scan-btn::after, .scan-log-btn::after, .reuse-btn::after {
     content: "";
     position: absolute;
     top: -60%;
@@ -156,7 +156,7 @@
     88% { transform: translateX(330%) skewX(-18deg); opacity: 0; }
     100% { transform: translateX(330%) skewX(-18deg); opacity: 0; }
 }
-.scan-btn:active {
+.scan-btn:active, .reuse-btn:active {
     transform: scale(0.965);
     border-color: rgba(125, 211, 252, 0.55);
          box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 26px rgba(56, 189, 248, 0.45);
@@ -342,6 +342,7 @@
   .cal-streak.on.fs-3 .flame, .cal-streak.on.fs-10 .flame, .cal-streak.on.fs-30 .flame, .cal-streak.on.fs-100 .flame { animation: flameBeat 1.1s ease-in-out infinite; }
   .cal-streak.on.fs-30 .flame { animation: flameBeat 1.1s ease-in-out infinite, fireHue 2.4s ease-in-out infinite alternate; }
   @keyframes fireHue { from { filter: hue-rotate(-22deg) saturate(1.8) drop-shadow(0 0 6px #ff1744); } to { filter: hue-rotate(255deg) saturate(1.8) drop-shadow(0 0 6px #9b30ff); } }
+  .reuse-btn::after { animation-delay: 1.2s; }
   .reuse-btn { margin-top: 0; margin-bottom: 10px; padding: 11px; font-size: .9rem; color: #bae6fd; background: rgba(13,25,48,0.35); border-style: dashed; }
   .reuse-sub { text-align: center; font-size: .8rem; color: #94a3b8; margin: -4px 0 10px; }
   .reuse-search { margin: 0 0 10px; background: rgba(15,23,42,0.6); border: 1px solid rgba(186,230,253,0.25); border-radius: 12px; color: #f0f9ff; }
@@ -3186,8 +3187,7 @@ function applyAppIcons() {
  }
  initApp();
  (function initScanTapRipple() {
-     const btn = document.querySelector('.scan-btn');
-     if (!btn) return;
+     document.querySelectorAll('.scan-btn, .reuse-btn').forEach((btn) => {
      btn.addEventListener('pointerdown', (e) => {
       const rect = btn.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height) * 2.4;
@@ -3199,6 +3199,7 @@ function applyAppIcons() {
       ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
       btn.appendChild(ripple);
       setTimeout(() => { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 850);
+     });
      });
  })();
 
