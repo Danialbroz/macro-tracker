@@ -1158,11 +1158,11 @@ html.intro-lock { overflow: hidden; }
     width: min(520px, 80vw); pointer-events: none;
 }
 #intro-skip {
-    position: fixed; z-index: 9999; left: calc(20px + env(safe-area-inset-left, 0px));
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 20px;
+    position: fixed; z-index: 9999; right: calc(16px + env(safe-area-inset-right, 0px));
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 15px;
     overflow: hidden; isolation: isolate; cursor: pointer; font: inherit;
-    font-size: .9rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #fff;
+    font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
     border: 1px solid rgba(255,255,255,.55); border-radius: 999px;
     background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(8,47,73,.45));
     -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
@@ -1179,7 +1179,7 @@ html.intro-lock { overflow: hidden; }
     animation: introSkipShine 3.6s ease-in-out 2s infinite;
 }
 #intro-skip .skip-chev { display: inline-flex; margin-right: -2px; }
-#intro-skip .skip-chev svg { width: 18px; height: 18px; display: block; }
+#intro-skip .skip-chev svg { width: 15px; height: 15px; display: block; }
 #intro-skip .skip-chev path { animation: introSkipChev 1.2s ease-in-out infinite; }
 #intro-skip .skip-chev path + path { animation-delay: .18s; }
 #intro-skip:hover, #intro-skip:focus-visible {
@@ -1188,12 +1188,12 @@ html.intro-lock { overflow: hidden; }
     box-shadow: 0 10px 26px rgba(4,30,66,.45), 0 0 18px rgba(125,211,252,.6), inset 0 1px 0 rgba(255,255,255,.6);
 }
 #intro-skip:active { transform: scale(.94); }
-@keyframes introSkipIn { from { opacity: 0; transform: translate3d(-24px,12px,0) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes introSkipIn { from { opacity: 0; transform: translate3d(24px,-12px,0) scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes introSkipGlow { 50% { box-shadow: 0 6px 20px rgba(4,30,66,.35), 0 0 16px rgba(125,211,252,.55), inset 0 1px 0 rgba(255,255,255,.5); } }
 @keyframes introSkipShine { 0% { transform: translateX(-120%) skewX(-20deg); } 35%, 100% { transform: translateX(220%) skewX(-20deg); } }
 @keyframes introSkipChev { 0%, 100% { opacity: .35; transform: translateX(-2px); } 50% { opacity: 1; transform: translateX(2px); } }
 @media (max-width: 600px) {
-    #intro-skip { left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); font-size: .8rem; padding: 0 14px 0 16px; }
+    #intro-skip { right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); min-height: 34px; font-size: .7rem; padding: 0 10px 0 13px; }
 }
 @media (prefers-reduced-motion: reduce) { #intro-skip, #intro-skip::before, #intro-skip .skip-chev path { animation: none; } }
 #intro-pct { text-align: center; margin-bottom: 10px; color: #fff; font-size: .85rem; font-weight: 800; letter-spacing: 1.5px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(4,30,66,.8); }
