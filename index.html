@@ -302,6 +302,25 @@
   .sk-tcard > .sk-week { margin: 6px 12px 12px; }
   .sk-tcard > .sk-sec:nth-child(5) { margin-top: 20px; }
   .streak-info-card .cancel-modal-btns { margin-top: 8px !important; }
+  /* streak upgrades on phones: one tier per screen, swipe sideways, only what explains the tier */
+  @media (max-width: 760px) {
+    .streak-info-card { width: 92% !important; max-width: 420px !important; padding: 18px 0 16px !important; }
+    .streak-info-card h3 { margin: 0 0 4px; padding: 0 18px; font-size: 1.15rem; }
+    .streak-info-card .cancel-modal-btns { padding: 0 18px; }
+    .sk-hint { display: block !important; text-align: center; font-size: .75rem; color: #7a8ea3; margin: 0; }
+    .sk-tiers { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 12px; padding: 8px 9% 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .sk-tiers::-webkit-scrollbar { display: none; }
+    .sk-tcol { flex: 0 0 82%; scroll-snap-align: center; gap: 10px; }
+    .sk-tcol > .cal-streak { display: none; }
+    .sk-tname { font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: #9fb4c8; white-space: normal; text-transform: capitalize; }
+    .sk-tcard { padding: 18px 16px 20px; font-size: .85rem; border-radius: 18px; }
+    .sk-tcard .sk-hero b { font-size: 3rem; }
+    .sk-tcard canvas.pf { width: 60px !important; height: 80px !important; }
+    .sk-tcard .sk-sub, .sk-tcard .sk-goals, .sk-tcard .dl-bar { display: none; }
+    .sk-tcard > .sk-sec { margin: 18px 0 8px !important; font-size: .78rem; color: #9fb4c8; font-weight: 600; text-align: left; }
+    .sk-tcard > .sk-week { margin: 0 !important; gap: 4px; }
+    .sk-tcard .sk-day small { font-size: .65rem; }
+  }
   .sk-tier { display: flex; align-items: center; gap: 12px; padding: 8px 10px; margin-bottom: 8px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
   .sk-tier .pf-wrap { flex: none; width: 36px; justify-content: center; }
   .sk-tier b { display: block; color: #ffb347; } .sk-tier small { color: #bae6fd; }
@@ -2074,7 +2093,7 @@ id="scannedPreviewImg"></div><div id="status"></div><div style="display:none;"><
 <div id="puterAccountModal"class="cancel-modal-overlay" onclick="if(event.target===this)this.classList.remove('show')"><div class="glass-modal-card puter-card acct-card"><h3>Puter Account</h3><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Account: <b id="puterAcctName">…</b></p><p style="color:#bae6fd;font-size:.9rem;margin:0 0 6px;">Credits used: <b id="puterAcctCredit">…</b></p><div style="height:10px;border-radius:6px;background:rgba(186,230,253,.2);overflow:hidden;margin:0 0 16px;"><div id="puterAcctBar" style="height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#7dd3fc);transition:width .6s;"></div></div><p id="syncStatus" style="color:#bae6fd;font-size:.8rem;margin:0 0 12px;"></p><div class="cancel-modal-btns"><a class="save-key-btn puter-usage-link" href="https://puter.com/#usage" target="_blank" rel="noopener noreferrer">Puter Usage</a><button class="cancel-yes-btn" onclick="document.getElementById('puterAccountModal').classList.remove('show');askSwitchPuter()">Switch Putter Account</button></div></div></div>
 <div id="puterConfirmModal"class="cancel-modal-overlay" onclick="if(event.target===this)closePuterConfirm()"><div class="glass-modal-card"><h3>Switch Puter account?</h3><p style="color:#bae6fd;font-size:.9rem;margin:0 0 16px;">You will be signed out and asked to sign in again.</p><div class="cancel-modal-btns"><button class="cancel-yes-btn" onclick="doSwitchPuter()">Yes</button><button class="cancel-no-btn" onclick="closePuterConfirm()">No</button></div></div></div>
 <div id="reuseModal" class="cancel-modal-overlay" onclick="if(event.target===this)closeReuse()"><div class="glass-modal-card day-log-card"><h3>Log a Previous Meal</h3><div class="reuse-sub">Tap a meal to review it, then log it. No scan needed.</div><input type="text" id="reuseSearch" class="reuse-search" placeholder="Search your meals…" oninput="renderReuse()" autocomplete="off"><div id="reuseBody"></div><div class="reuse-nav"><button id="reusePrev" onclick="reuseGo(-1)" aria-label="Previous meals">‹</button><span id="reusePageNum"></span><button id="reuseNext" onclick="reuseGo(1)" aria-label="Next meals">›</button></div><div class="reuse-dots" id="reuseDots"></div><div class="cancel-modal-btns" style="margin-top:8px;"><button class="cancel-key-btn" onclick="closeReuse()">Cancel</button></div></div></div>
-<div id="streakInfoModal" class="cancel-modal-overlay" style="z-index:10001" onclick="if(event.target===this)closeStreakInfo()"><div class="glass-modal-card day-log-card streak-info-card"><h3>Streak upgrades</h3><div id="streakInfoBody" class="sk-tiers"></div><div class="cancel-modal-btns" style="margin-top:14px;"><button class="cancel-key-btn" onclick="closeStreakInfo()">Close</button></div></div></div>
+<div id="streakInfoModal" class="cancel-modal-overlay" style="z-index:10001" onclick="if(event.target===this)closeStreakInfo()"><div class="glass-modal-card day-log-card streak-info-card"><h3>Streak upgrades</h3><p class="sk-hint" style="display:none">Swipe to see each level</p><div id="streakInfoBody" class="sk-tiers"></div><div class="cancel-modal-btns" style="margin-top:14px;"><button class="cancel-key-btn" onclick="closeStreakInfo()">Close</button></div></div></div>
 <div id="streakModal" class="cancel-modal-overlay" onclick="if(event.target===this)closeStreak()"><div class="glass-modal-card day-log-card streak-card"><button type="button" id="skInfoBtn" class="sk-info" aria-label="Streak upgrades" onclick="openStreakInfo()">i</button><h3>Your Streak</h3><div id="streakBody"></div><div class="cancel-modal-btns" style="margin-top:14px;"><button class="cancel-key-btn" onclick="closeStreak()">Close</button></div></div></div>
 <div id="dayLogModal" class="cancel-modal-overlay" onclick="if(event.target===this)closeDayLog()"><div class="glass-modal-card day-log-card"><h3 id="dayLogTitle"></h3><div id="dayLogBody"></div><div class="cancel-modal-btns" style="margin-top:14px;"><button class="cancel-key-btn" onclick="closeDayLog()">Close</button></div></div></div>
 <script>
@@ -2860,7 +2879,7 @@ function openStreakInfo() {
       <div class="sk-hero ${st}">${fireCanvas(st, 3)}<b>${n}</b><small>day streak</small></div>
       <p class="sk-sub">Streak safe for today. Come back tomorrow!</p>
       <div class="sk-sec">Last 7 days</div><div class="sk-week ${st}">${n >= 100 ? sparks : ''}${days}</div>
-      <div class="sk-sec">Today's goals</div>${bar('cal', '🔥 0 / 0 kcal')}${bar('pro', '💪 1 / 0g')}
+      <div class="sk-sec sk-goals">Today's goals</div>${bar('cal', '🔥 0 / 0 kcal')}${bar('pro', '💪 1 / 0g')}
       <div class="sk-sec">Next milestone: ${NEXT[n]} days</div><div class="scan-macro-bar"><div class="scan-macro-fill scan-macro-fill-pro" style="width:${n === 1 ? 33 : n === 3 ? 0 : n === 10 ? 43 : 0}%"></div></div>
     </div></div>`; }).join('');
   mountFires(document.getElementById('streakInfoBody'));
