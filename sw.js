@@ -1,9 +1,10 @@
 // Minimal offline support: cache the app shell, always try the network first
 // for the page so updates show up, and never touch cross-origin requests
 // (Puter AI, GSAP CDN, etc.).
-const CACHE = 'macrotracker-v2';
+const CACHE = 'macrotracker-v1';
 const SHELL = [
   './',
+  './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -32,6 +33,6 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('./')))
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });
