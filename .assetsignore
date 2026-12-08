@@ -1,0 +1,7 @@
+# Only these files are published to Cloudflare
+*
+!index.html
+!manifest.webmanifest
+!sw.js
+!icons
+!icons/*

@@ -2,7 +2,7 @@
   "name": "MacroTracker AI",
   "short_name": "MacroTracker",
   "description": "Snap a meal, get your macros. Track calories and protein.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
