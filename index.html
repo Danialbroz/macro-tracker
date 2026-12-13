@@ -8,11 +8,11 @@
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
  <meta name="theme-color" content="#082f49">
  <title>MacroTracker AI</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230f172a'/><stop offset='1' stop-color='%23082f49'/></linearGradient><linearGradient id='db' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%237dd3fc'/><stop offset='0.5' stop-color='%23e0f2fe'/><stop offset='1' stop-color='%2338bdf8'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(%23bg)'/><g fill='url(%23db)'><rect x='216' y='238' width='80' height='36' rx='12'/><rect x='160' y='196' width='48' height='120' rx='18'/><rect x='304' y='196' width='48' height='120' rx='18'/><rect x='122' y='222' width='28' height='68' rx='12'/><rect x='362' y='222' width='28' height='68' rx='12'/></g></svg>">
  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
  <link rel="manifest" href="manifest.webmanifest">
- <link rel="apple-touch-icon" id="appTouchIcon" href="icons/apple-touch-icon.png">
- <link rel="icon" type="image/png" id="appPngIcon" href="icons/icon-192.png">
+ <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+ <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+ <link rel="icon" type="image/svg+xml" sizes="any" href="icons/favicon.svg">
  <style>
   :root { --text: #f8fafc; --accent: #38bdf8; --pink: #ec4899; --green: #4ade80; --red: #ef4444; }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -928,13 +928,14 @@
     display: block;
     filter: drop-shadow(0 10px 28px rgba(56, 189, 248, 0.45));
 }
-.app-logo svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
-}
-.start-logo { width: 108px; height: 108px; }
+.start-logo { width: 112px; height: 112px; position: relative; z-index: 1; filter: drop-shadow(0 8px 18px rgba(124,58,237,0.5)); animation: logoFloat 3.6s ease-in-out infinite; }
+.logo-stage { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+.logo-glow { position: absolute; inset: 6px; border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,0.55) 0%, rgba(56,189,248,0.35) 45%, transparent 70%); filter: blur(10px); animation: logoPulse 3.2s ease-in-out infinite; }
+.logo-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 55%, rgba(56,189,248,0.9) 75%, rgba(192,132,252,0.9) 90%, transparent 100%); -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%, #000 70%, transparent 72%); mask: radial-gradient(circle, transparent 66%, #000 68%, #000 70%, transparent 72%); animation: logoSpin 6s linear infinite; }
+@keyframes logoFloat { 0%,100% { transform: translateY(2px) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes logoPulse { 0%,100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes logoSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .start-logo, .logo-glow, .logo-ring { animation: none; } }
 /* ========== NEW USER START SCREEN ========== */
 .start-overlay {
     position: fixed;
@@ -1294,7 +1295,6 @@ html.intro-lock { overflow: hidden; }
     box-shadow: 0 8px 24px rgba(4,30,66,.35);
 }
 #intro-logo { flex: 0 0 auto; width: clamp(40px, 8vw, 54px); height: clamp(40px, 8vw, 54px); filter: drop-shadow(0 3px 8px rgba(4,30,66,.6)); }
-#intro-logo svg { width: 100%; height: 100%; display: block; }
 #intro-title {
     display: flex; align-items: center; gap: .3em;
     font-weight: 900; letter-spacing: .5px; white-space: nowrap;
@@ -1486,23 +1486,7 @@ html.intro-lock { overflow: hidden; }
  </div>
 <!-- LOGO + TITLE: lives inside the world, centered in the sky, so it stays up there as the camera dives -->
 <div id="intro-ui">
- <div id="intro-logo">
-  <svg viewBox="0 0 200 200" aria-hidden="true">
-   <defs>
-     <radialGradient id="intro-logo-bubble" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#d9f1ff" stop-opacity=".75"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".7"/></radialGradient>
-    <linearGradient id="intro-logo-bell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38a8ff"/><stop offset="1" stop-color="#0b5fd1"/></linearGradient>
-   </defs>
-   <circle cx="100" cy="100" r="90" fill="url(#intro-logo-bubble)" stroke="#ffffff" stroke-width="5" stroke-opacity=".95"/>
-   <ellipse cx="68" cy="56" rx="30" ry="13" fill="#fff" fill-opacity=".7" transform="rotate(-28 68 56)"/>
-   <g fill="url(#intro-logo-bell)" stroke="#06397e" stroke-width="2" stroke-opacity=".6">
-    <rect x="46" y="87" width="12" height="26" rx="5"/>
-    <rect x="61" y="76" width="20" height="48" rx="8"/>
-    <rect x="84" y="93" width="32" height="14" rx="6"/>
-    <rect x="119" y="76" width="20" height="48" rx="8"/>
-    <rect x="142" y="87" width="12" height="26" rx="5"/>
-   </g>
-  </svg>
- </div>
+ <img id="intro-logo" src="icons/logo.png" alt="">
  <div id="intro-title">Macro Tracker AI</div>
 </div>
 </div>
@@ -1794,15 +1778,6 @@ function splash() {
    </symbol>
     <linearGradient id="gaugeGradCal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ade80" /><stop offset="50%" stop-color="#facc15" /><stop offset="100%" stop-color="#ef4444" /></linearGradient>
     <linearGradient id="gaugeGradPro" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f87171" /><stop offset="50%" stop-color="#facc15" /><stop offset="100%" stop-color="#4ade80" /></linearGradient>
-   <linearGradient id="logoBubbleGrad" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.42"/>
-    <stop offset="1" stop-color="#38bdf8" stop-opacity="0.12"/>
-   </linearGradient>
-   <linearGradient id="logoDumbbellGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#7dd3fc"/>
-    <stop offset="0.5" stop-color="#e0f2fe"/>
-    <stop offset="1" stop-color="#38bdf8"/>
-   </linearGradient>
   </defs>
  </svg>
  <svg class="bubble b-1"><use xlink:href="#bubble-symbol"></use></svg>
@@ -1813,19 +1788,7 @@ function splash() {
 </div>
 <div id="startScreen" class="start-overlay">
  <div class="start-card">
-  <div class="app-logo start-logo">
-   <svg viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="88" fill="url(#logoBubbleGrad)" stroke="rgba(186,230,253,0.55)" stroke-width="2"/>
-    <ellipse cx="70" cy="58" rx="30" ry="14" fill="rgba(255,255,255,0.4)" transform="rotate(-28 70 58)"/>
-    <g fill="url(#logoDumbbellGrad)">
-     <rect x="48" y="87" width="11" height="26" rx="5"/>
-     <rect x="62" y="77" width="19" height="46" rx="8"/>
-     <rect x="84" y="93" width="32" height="14" rx="6"/>
-     <rect x="119" y="77" width="19" height="46" rx="8"/>
-     <rect x="141" y="87" width="11" height="26" rx="5"/>
-    </g>
-   </svg>
-  </div>
+  <div class="logo-stage"><span class="logo-glow"></span><span class="logo-ring"></span><img class="app-logo start-logo" src="icons/logo.png" alt=""></div>
   <div class="start-title">Welcome to Macro Tracker AI</div>
   <button class="start-btn" onclick="startOnboarding()">Start</button>
  </div>
@@ -3248,68 +3211,6 @@ labels.forEach(v => {
       if (logRange !== 'today') listEl.innerHTML = mealsHtml(logRange);
       renderGauge('cal', totalCal, GOAL_CAL); renderGauge('pro', totalPro, GOAL_PRO); renderCalendar();
   }
-function buildAppIconPng(size) {
-const c = document.createElement('canvas');
-c.width = size; c.height = size;
-const ctx = c.getContext('2d');
-if (!ctx) return null;
-const s = size / 512;
-const bg = ctx.createLinearGradient(0, 0, 0, size);
-bg.addColorStop(0, '#0f172a');
-bg.addColorStop(1, '#082f49');
-const r = 112 * s;
-ctx.beginPath();
-if (ctx.roundRect) { ctx.roundRect(0, 0, size, size, r); }
-else {
-    ctx.moveTo(r, 0); ctx.lineTo(size - r, 0); ctx.quadraticCurveTo(size, 0, size, r);
-    ctx.lineTo(size, size - r); ctx.quadraticCurveTo(size, size, size - r, size);
-    ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r);
-    ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
-}
-ctx.closePath();
-ctx.fillStyle = bg;
-ctx.fill();
-const bar = ctx.createLinearGradient(122 * s, 0, 390 * s, 0);
-bar.addColorStop(0, '#7dd3fc');
-bar.addColorStop(0.5, '#e0f2fe');
-bar.addColorStop(1, '#38bdf8');
-ctx.fillStyle = bar;
-const parts = [
-    [216, 238, 80, 36, 12],
-    [160, 196, 48, 120, 18],
-     [304, 196, 48, 120, 18],
-     [122, 222, 28, 68, 12],
-     [362, 222, 28, 68, 12]
-    ];
-    parts.forEach(p => {
-     const x = p[0] * s, y = p[1] * s, w = p[2] * s, h = p[3] * s, rad = p[4] * s;
-     ctx.beginPath();
-     if (ctx.roundRect) { ctx.roundRect(x, y, w, h, rad); }
-     else {
-         ctx.moveTo(x + rad, y); ctx.lineTo(x + w - rad, y); ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
-         ctx.lineTo(x + w, y + h - rad); ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-         ctx.lineTo(x + rad, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
-         ctx.lineTo(x, y + rad); ctx.quadraticCurveTo(x, y, x + rad, y);
-     }
-     ctx.closePath();
-     ctx.fill();
-    });
-    try { return c.toDataURL('image/png'); } catch (e) { return null; }
-}
-function applyAppIcons() {
-    try {
-     const png180 = buildAppIconPng(180);
-     const touch = document.getElementById('appTouchIcon');
-     if (touch && png180) touch.setAttribute('href', png180);
-     const png192 = buildAppIconPng(192);
-     const pngIcon = document.getElementById('appPngIcon');
-     if (pngIcon && png192) {
-         pngIcon.setAttribute('href', png192);
-         pngIcon.setAttribute('sizes', '192x192');
-     }
-     } catch (e) { console.warn('Icon build failed:', e); }
- }
- applyAppIcons();
  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
      window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW registration failed:', e));

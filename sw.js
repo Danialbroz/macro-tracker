@@ -1,11 +1,14 @@
 // Minimal offline support: cache the app shell, always try the network first
 // for the page so updates show up, and never touch cross-origin requests
 // (Puter AI, GSAP CDN, etc.).
-const CACHE = 'macrotracker-v1';
+const CACHE = 'macrotracker-v3';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icons/favicon.svg',
+  './icons/favicon-32.png',
+  './icons/icon-maskable-512.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
@@ -18,7 +21,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('macrotracker-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -29,8 +32,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        // only OK answers are cached: never the 401 PIN page or the locked JSON
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))

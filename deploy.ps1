@@ -1,6 +1,6 @@
 # Publish the site to https://macro-tracker-dan.pages.dev
 # Only the files listed here go online. Add any new file the site needs.
-$files = 'index.html', 'sw.js', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
+$files = 'index.html', 'sw.js', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/logo.png', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 $out = Join-Path $env:TEMP 'macro-tracker-dan-site'
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory (Join-Path $out 'icons') | Out-Null
