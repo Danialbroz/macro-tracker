@@ -1,0 +1,9 @@
+name = "macrotracker-guard"
+main = "guard.js"
+compatibility_date = "2026-12-01"
+workers_dev = false   # no public address: only the site talks to it
+
+# PIN lock: the Guard class (lib/pin.mjs) counts wrong PINs. The site binds it as GUARD.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Guard"]
