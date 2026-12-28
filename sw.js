@@ -33,7 +33,8 @@ self.addEventListener('fetch', (e) => {
     fetch(req)
       .then((res) => {
         // only OK answers are cached: never the 401 PIN page or the locked JSON
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        // links with a query (quick add) are the same page: do not store a copy, with the food in its address, for each one
+        if (res.ok && !new URL(req.url).search) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
