@@ -665,6 +665,9 @@
  #quickAddName { font-weight: 700; color: #f0f9ff; margin: 0 0 8px; overflow-wrap: anywhere; }
  #quickAddSave:disabled { opacity: 0.45; cursor: default; }
  #editFoodCard label { margin-top: 16px; }
+ input[type=date] { color-scheme: dark; -webkit-appearance: none; appearance: none; min-height: 46px; text-align: center; }
+ input[type=date]::-webkit-date-and-time-value { text-align: center; }
+ .day-field { display: block; width: 100%; text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; color: #bae6fd; }
  #editFoodCard label:first-of-type { margin-top: 0; }
  #editFoodCard input { margin-top: 5px; }
    #onboardingSuccessOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3000; display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.4s ease; }
@@ -1909,6 +1912,8 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
   <input type="number" id="editFoodPro" inputmode="numeric" placeholder="Protein">
   <label style="display:block;text-align:left;font-size:0.72rem;font-weight:700;letter-spacing:0.6px;color:#bae6fd;margin-bottom:2px;">FAT (g)</label>
   <input type="number" id="editFoodFat" inputmode="numeric" placeholder="Fat">
+  <label for="editFoodDate" style="display:block;text-align:left;font-size:0.72rem;font-weight:700;letter-spacing:0.6px;color:#bae6fd;margin-bottom:2px;">DATE</label>
+  <input type="date" id="editFoodDate" required>
   <div class="cancel-modal-btns" style="margin-top:16px;">
    <button class="save-key-btn" onclick="saveEditFood()">Save changes</button>
    <button class="cancel-key-btn" onclick="closeEditFood()">Cancel</button>
@@ -1920,6 +1925,7 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
   <h3 id="quickAddTitle">Add this food?</h3>
   <p id="quickAddName"></p>
   <p class="api-key-sub" id="quickAddMacros"></p>
+  <p class="api-key-sub" id="quickAddDate"></p>
   <p class="api-key-sub" id="quickAddMsg" role="alert"></p>
   <div class="cancel-modal-btns">
    <button class="save-key-btn" id="quickAddSave" onclick="event.stopPropagation(); saveQuickAdd()">Save</button>
@@ -2038,6 +2044,7 @@ id="obGoalWeight" placeholder="e.g. 65" inputmode="numeric"></div><div style="di
      <div class="scan-macro-bar"><div class="scan-macro-fill scan-macro-fill-fat"></div></div>
     </div>
    </div>
+   <label class="day-field" id="foodDateRow">DATE<input type="date" id="foodDate" required></label>
    <div class="scan-btn-row"><button class="scan-log-btn" onclick="confirmScanLog()">✓ Log Meal</button><button class="scan-cancel-btn" id="scanCancelBtn" onclick="hideScanOverlay()">Cancel</button><button class="scan-edit-btn" id="scanAiBtn" onclick="openAiChat()">Edit this food? Use AI</button><button class="scan-edit-btn" id="scanEditMyBtn" style="display:none;flex:1 1 100%" onclick="detailEdit()">Edit my food</button><button class="scan-cancel-btn" id="scanDelBtn" style="display:none;flex:1 1 100%" onclick="detailDelete()">Delete</button></div>
   </div>
   <div class="scan-phase scan-phase-success" id="scanPhaseSuccess">
@@ -2089,6 +2096,9 @@ function refreshDayViews(key) { if (!key) return; renderCalendar(); if (document
  let scanOverlayMode = 'scan';
  // Local calendar day (en-CA gives YYYY-MM-DD). Read fresh each call so the log rolls over at local midnight.
  const todayKey = () => new Date().toLocaleDateString('en-CA');
+ // Date pickers: from 2000 to today. A new meal starts on today.
+ function setDay(el, key) { el.min = '2000-01-01'; el.max = todayKey(); el.value = key || todayKey(); }
+ function askLogDay() { setDay(document.getElementById('foodDate')); document.getElementById('foodDateRow').style.display = ''; }
  let shownDay = todayKey();
  document.addEventListener('visibilitychange', () => { if (!document.hidden && todayKey() !== shownDay) { shownDay = todayKey(); render(); } });
  let pendingStartScreen = false;
@@ -2307,7 +2317,7 @@ const AGE_MIN = 10, AGE_MAX = 100, AGE_PPY = 14;
   const successOverlay = document.getElementById('onboardingSuccessOverlay'); successOverlay.classList.add('show');
   setTimeout(() => { successOverlay.classList.remove('show'); document.getElementById('onboardingScreen').style.display = 'none'; document.getElementById('cancelOnboardingBtn').classList.remove('show'); document.getElementById('mainApp').style.display = 'block'; render(); openQuickAdd(); }, 2200);
   }
-// ---- Quick add: a link with ?name=&kcal=&protein=&fat=&carbs= opens a confirmation box. Nothing is stored before the Save tap. ----
+// ---- Quick add: a link with ?name=&kcal=&protein=&fat=&carbs= (and optional &date=YYYY-MM-DD) opens a confirmation box. Nothing is stored before the Save tap. ----
 const QUICK_ADD = { kcal: ['cal', 10000], protein: ['pro', 1000], fat: ['fat', 1000], carbs: ['carb', 1000] }; // parameter: [log field, highest value allowed]
 function readQuickAdd(search) {
   const q = new URLSearchParams(search);
@@ -2320,14 +2330,19 @@ function readQuickAdd(search) {
     food[field] = Math.round(v); // the log holds whole numbers
   }
   if (!bad.length && !food.cal && !food.pro && !food.fat && !food.carb) bad.push('all values are 0');
-  return { food, bad };
+  const date = q.has('date') ? q.get('date').trim() : todayKey(), day = new Date(date + 'T00:00:00Z');
+  // The round trip refuses days that do not exist, such as 2026-02-30.
+  if (!/^\d{4}-\d\d-\d\d$/.test(date) || isNaN(day) || day.toISOString().slice(0, 10) !== date || date < '2000-01-01' || date > todayKey()) bad.push('date (YYYY-MM-DD, not in the future)');
+  return { food, date, bad };
 }
 function openQuickAdd() {
   const quick = readQuickAdd(location.search), modal = document.getElementById('quickAddModal');
   if (!quick || modal.classList.contains('show') || !localStorage.getItem('user_goals')) return; // no goals yet: opens after setup, or after sign-in brings them back
-  const { food, bad } = quick;
+  const { food, date, bad } = quick, dateEl = document.getElementById('quickAddDate');
   document.getElementById('quickAddName').textContent = food.name.slice(0, 100);
   document.getElementById('quickAddMacros').textContent = bad.length ? '' : `${food.cal} kcal · ${food.pro}g protein · ${food.fat}g fat · ${food.carb}g carbs`;
+  dateEl.dataset.day = date; // Save uses the day shown here, even after midnight
+  dateEl.textContent = bad.length ? '' : (date === todayKey() ? 'Today, ' : '') + new Date(date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   document.getElementById('quickAddMsg').textContent = bad.length ? 'This link cannot be saved. Check: ' + bad.join(', ') + '.' : '';
   document.getElementById('quickAddSave').disabled = bad.length > 0;
   modal.classList.add('show');
@@ -2346,7 +2361,8 @@ async function saveQuickAdd() {
     catch (e) { msg.textContent = 'Not signed in, so nothing was saved. Tap Save to try again.'; }
     btn.disabled = false; return;
   }
-  const logs = getLogs(); logs.push({ id: Date.now(), ...quick.food, img: null }); saveLogs(logs);
+  const day = document.getElementById('quickAddDate').dataset.day;
+  saveLogs([...dayOf(day), { id: Date.now(), ...quick.food, img: null }], day);
   closeQuickAdd(); playSuccessSound();
 }
  // ---- Backup: Export / Import (moves everything between web addresses) ----
@@ -2511,7 +2527,7 @@ function showScanOverlay() {
     }, 100);
 }
 function showScanResults(data) {
-    currentScanData = data;
+    currentScanData = data; askLogDay();
     clearInterval(scanProgressTimer);
     document.getElementById('scanBarFill').style.width = '100%';
     document.getElementById('scanBarText').textContent = '100%';
@@ -2641,12 +2657,13 @@ async function aiChatSend(e) {
   const MI = { cal: ['<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>', 'Calories'], pro: ['<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>', 'Protein'], carb: ['<path d="M12 21V9M12 9c-2-.5-3-2-3-4 2 0 3 1.5 3 4zM12 9c2-.5 3-2 3-4-2 0-3 1.5-3 4zM12 14c-2-.5-3-2-3-4 2 0 3 1.5 3 4zM12 14c2-.5 3-2 3-4-2 0-3 1.5-3 4z"/>', 'Carbs'], fat: ['<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', 'Fat'] };
   card.innerHTML = '<div class="ai-photo"></div><div class="scan-result-name"></div><div class="scan-macro-list">' +
     Object.keys(MI).map(k => '<div class="scan-macro-item"><div class="scan-macro-top"><span class="scan-macro-value">' + food[k] + '</span><span class="scan-macro-label"><svg class="ai-ico ai-ico-' + k + '" viewBox="0 0 24 24" aria-hidden="true">' + MI[k][0] + '</svg>' + MI[k][1] + '</span></div><div class="scan-macro-bar"><div class="scan-macro-fill scan-macro-fill-' + k + '" style="width:' + macroPct(k, food) + '%"></div></div></div>').join('') +
-    '</div><button class="scan-log-btn"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Log Meal</button>';
+    '</div><label class="day-field">DATE<input type="date" required></label><button class="scan-log-btn"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Log Meal</button>';
   const src = aiFromScan ? document.getElementById('scanResultImg').src : '', photo = card.querySelector('.ai-photo'), pick = { thumb: null };
   if (src && /^(data|blob):/.test(src)) { photo.innerHTML = '<img class="scan-result-img" style="width:84px;height:84px;animation:none" alt="">'; photo.firstChild.src = src; }
   else aiPhotoSlot(photo, pick);
   card.querySelector('.scan-result-name').textContent = food.name;
-  card.querySelector('.scan-log-btn').onclick = () => logAiFood(food, pick.thumb);
+  const day = card.querySelector('input[type=date]'); setDay(day, aiFromScan && document.getElementById('foodDate').value);
+  card.querySelector('.scan-log-btn').onclick = () => day.reportValidity() && logAiFood(food, pick.thumb, day.value);
   aiBot('There you go! :)', 500);
   return false;
 }
@@ -2663,8 +2680,8 @@ function aiPhotoSlot(box, pick) {
   slot.onclick = () => menu.classList.toggle('open');
   menu.onclick = e => { const b = e.target.closest('button'); if (b) input(b.dataset.k === 'cam').click(); };
 }
-function logAiFood(food, thumb) {
-  currentScanData = food;
+function logAiFood(food, thumb, day) {
+  currentScanData = food; setDay(document.getElementById('foodDate'), day);
   document.getElementById('foodName').value = food.name;
   ['cal','pro','carb','fat'].forEach(k => document.getElementById('food' + k[0].toUpperCase() + k.slice(1)).value = food[k]);
   document.getElementById('scanResultName').textContent = food.name;
@@ -2689,6 +2706,7 @@ function hideScanOverlay() {
 }
 function confirmScanLog() {
     if (scanOverlayMode === 'detail') { hideScanOverlay(); return; }
+    if (!document.getElementById('foodDate').reportValidity()) return;
     playSuccessSound(); closeReuse();
     document.getElementById('scanPhaseResult').classList.remove('active');
     document.getElementById('scanPhaseSuccess').classList.add('active');
@@ -2798,7 +2816,7 @@ function reuseGo(d) { reusePage += d; renderReuse(true); }
 // Tapping a past meal opens the scan-result popup; it is only logged on "Log Meal".
 function previewReuse(i) {
   const x = window._reuseItems[i]; if (!x) return;
-  currentScanData = x; lastScanThumb = x.img || null;
+  currentScanData = x; lastScanThumb = x.img || null; askLogDay();
   document.getElementById('foodName').value = x.name;
   ['cal','pro','carb','fat'].forEach(k => document.getElementById('food' + k[0].toUpperCase() + k.slice(1)).value = x[k] || 0);
   scanOverlayMode = 'scan';
@@ -3045,13 +3063,13 @@ document.getElementById('calRow')?.addEventListener('scroll', e => {
   document.addEventListener('touchstart', e => { if (!e.target.closest('.food-swipe')) close(); }, { passive: true });
 })();
 function getLogs() { const data = JSON.parse(localStorage.getItem('macro_logs') || '{}'); return data[todayKey()] || []; }
- function saveLogs(logs, key) { const data = JSON.parse(localStorage.getItem('macro_logs') || '{}'); data[key || todayKey()] = logs; // Storage full: drop photos from the oldest days first until it fits.
+ function saveLogs(logs, key, otherDays) { const data = JSON.parse(localStorage.getItem('macro_logs') || '{}'); data[key || todayKey()] = logs; Object.assign(data, otherDays); // Storage full: drop photos from the oldest days first until it fits.
   for (const k of [null, ...Object.keys(data).sort()]) {
     if (k) (data[k] || []).forEach(x => delete x.img);
     try { localStorage.setItem('macro_logs', JSON.stringify(data)); break; } catch (e) {}
   }
   render(); }
-  function addEntry() { const name = document.getElementById('foodName').value.trim() || 'Meal'; const cal = parseInt(document.getElementById('foodCal').value) || 0; const pro = parseInt(document.getElementById('foodPro').value) || 0; const carb = parseInt(document.getElementById('foodCarb').value) || 0; const fat = parseInt(document.getElementById('foodFat').value) || 0; if (!cal && !pro && !carb && !fat) return; const logs = getLogs(); logs.push({ id: Date.now(), name, cal, pro, carb, fat, img: lastScanThumb }); saveLogs(logs); document.getElementById('foodName').value = ''; document.getElementById('foodCal').value = ''; document.getElementById('foodPro').value = ''; document.getElementById('foodCarb').value = ''; document.getElementById('foodFat').value = ''; document.getElementById('status').style.display = 'none'; document.getElementById('scannedPreviewWrap').style.display = 'none'; lastScanThumb = null; }
+  function addEntry() { const name = document.getElementById('foodName').value.trim() || 'Meal'; const cal = parseInt(document.getElementById('foodCal').value) || 0; const pro = parseInt(document.getElementById('foodPro').value) || 0; const carb = parseInt(document.getElementById('foodCarb').value) || 0; const fat = parseInt(document.getElementById('foodFat').value) || 0; if (!cal && !pro && !carb && !fat) return; const day = document.getElementById('foodDate').value; saveLogs([...dayOf(day), { id: Date.now(), name, cal, pro, carb, fat, img: lastScanThumb }], day); document.getElementById('foodName').value = ''; document.getElementById('foodCal').value = ''; document.getElementById('foodPro').value = ''; document.getElementById('foodCarb').value = ''; document.getElementById('foodFat').value = ''; document.getElementById('status').style.display = 'none'; document.getElementById('scannedPreviewWrap').style.display = 'none'; lastScanThumb = null; }
  function closeAllFoodMenus() {
      document.querySelectorAll('.food-menu.show').forEach(m => m.classList.remove('show'));
   document.querySelectorAll('.food-actions.menu-open').forEach(a => a.classList.remove('menu-open'));
@@ -3073,7 +3091,7 @@ detailRef = { id, key };
 closeAllFoodMenus();
 const meal = (key ? JSON.parse(localStorage.getItem('macro_logs') || '{}')[key] || [] : getLogs()).find(x => x.id === id);
 if (!meal) return;
-scanOverlayMode = 'detail';
+scanOverlayMode = 'detail'; document.getElementById('foodDateRow').style.display = 'none';
 document.getElementById('scanOverlay').classList.add('show');
 document.getElementById('scanPhaseRunning').classList.remove('active');
 document.getElementById('scanPhaseSuccess').classList.remove('active');
@@ -3110,7 +3128,8 @@ function openEditFood(id, key) {
     closeAllFoodMenus();
     const item = dayOf(key).find(x => x.id === id);
     if (!item) return;
-    editingFoodId = id; editingKey = key;
+    editingFoodId = id; editingKey = key || todayKey();
+    setDay(document.getElementById('editFoodDate'), editingKey);
     document.getElementById('editFoodCal').value = item.cal || 0;
     document.getElementById('editFoodPro').value = item.pro || 0;
     document.getElementById('editFoodFat').value = item.fat || 0;
@@ -3121,13 +3140,16 @@ function closeEditFood() {
     editingFoodId = null;
 }
 function saveEditFood() {
+    const date = document.getElementById('editFoodDate'), day = date.value;
+    if (!date.reportValidity()) return;
     const logs = dayOf(editingKey);
     const item = logs.find(x => x.id === editingFoodId);
     if (!item) { closeEditFood(); return; }
     item.cal = parseInt(document.getElementById('editFoodCal').value) || 0;
     item.pro = parseInt(document.getElementById('editFoodPro').value) || 0;
     item.fat = parseInt(document.getElementById('editFoodFat').value) || 0;
-    saveLogs(logs, editingKey);
+    if (day === editingKey) saveLogs(logs, editingKey);
+    else saveLogs(logs.filter(x => x !== item), editingKey, { [day]: [...dayOf(day), item] }); // one write: sync must not see a delete
     refreshDayViews(editingKey);
     document.getElementById('editFoodModal').classList.remove('show');
     editingFoodId = null;
@@ -3353,10 +3375,10 @@ labels.forEach(v => {
   Storage.prototype.setItem = function (k, v) {
     if (this === localStorage && KEYS.includes(k)) {
       const now = Date.now();
-      if (k === 'macro_logs') { // stamp changed meals, record deletions
-        const old = {}; Object.values(J('macro_logs', {})).flat().forEach(m => old[m.id] = m);
+      if (k === 'macro_logs') { // stamp changed or moved meals, record deletions
+        const old = {}, was = J('macro_logs', {}); for (const d in was) was[d].forEach(m => old[m.id] = { d, m });
         const nw = JSON.parse(v), seen = new Set(), del = J('sync_del', {});
-        for (const d in nw) nw[d].forEach(m => { const o = old[m.id]; seen.add(String(m.id)); m._t = o && core(o) === core(m) ? o._t : now; delete del[m.id]; });
+        for (const d in nw) nw[d].forEach(m => { const o = old[m.id]; seen.add(String(m.id)); m._t = o && o.d === d && core(o.m) === core(m) ? o.m._t : now; delete del[m.id]; });
         Object.keys(old).forEach(id => { if (!seen.has(id)) del[id] = now; });
         S('sync_del', del); v = JSON.stringify(nw);
       } else S('sync_g', now);
